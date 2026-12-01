@@ -1,816 +1,803 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Ewomazino Afor-Johnny, OD — medical writer and optometrist helping healthcare brands communicate with clarity.">
 <title>Ewomazino Afor-Johnny, OD | Medical Writer</title>
-
-<meta name="description" content="Medical writer and optometrist helping healthcare brands turn complex medical information into clear, credible, patient-friendly content.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-
-:root{
-  --ink:#132238;
-  --muted:#607086;
-  --line:#dfe7ef;
-  --bg:#f7fafc;
-  --accent:#176b87
+:root {
+  --ink:#202a32;
+  --muted:#65727a;
+  --blue:#285d70;
+  --pale:#e8f0ef;
+  --cream:#f8f7f2;
+  --line:#dce2df;
+  --white:#fff;
+  --green:#194d3b;
+  --menu-bg:#eff6f3;
 }
 
-*{
-  box-sizing:border-box
-}
-
-html{
-  scroll-behavior:smooth
-}
-
-body{
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
   margin:0;
-  font:16px/1.65 Arial,Helvetica,sans-serif;
   color:var(--ink);
-  background:#fff
+  background:var(--cream);
+  font:15px/1.7 "DM Sans",Arial,sans-serif;
+}
+a { color:inherit; }
+.container {
+  width:min(1160px,calc(100% - 48px));
+  margin:auto;
 }
 
-nav{
+header {
+  background:var(--white);
+  border-bottom:1px solid var(--line);
   position:sticky;
   top:0;
-  background:#fff;
-  border-bottom:1px solid var(--line);
-  z-index:10
+  z-index:20;
 }
-
-.nav{
-  max-width:1100px;
-  margin:auto;
-  padding:16px 24px;
+.nav {
+  height:76px;
   display:flex;
+  align-items:center;
   justify-content:space-between;
-  align-items:center
+  gap:20px;
 }
-
-.logo{
-  font-weight:800
-}
-
-.nav a{
-  color:var(--ink);
+.brand {
+  font-weight:700;
   text-decoration:none;
-  margin-left:22px;
-  font-size:14px
+  letter-spacing:-.03em;
 }
+.brand span { color:var(--blue); }
 
-.nav a:hover{
-  color:var(--accent)
+.navlinks {
+  display:flex;
+  gap:24px;
+  align-items:center;
 }
-
-.hero{
-  background:linear-gradient(135deg,#edf7fa,#f8fbfd);
-  padding:100px 24px 90px
+.navlinks a {
+  text-decoration:none;
+  font-size:13px;
+  color:var(--muted);
 }
+.navlinks a:hover { color:var(--blue); }
 
-.wrap{
-  max-width:1100px;
-  margin:auto
+.menu-toggle {
+  display:none;
+  background:none;
+  border:0;
+  color:var(--green);
+  font:inherit;
+  font-size:34px;
+  line-height:1;
+  cursor:pointer;
+  padding:5px 0 5px 12px;
 }
+.menu-toggle .close-mark { display:none; }
 
-.eyebrow{
+.hero {
+  padding:70px 0 78px;
+  background:var(--pale);
+}
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.25fr .75fr;
+  gap:65px;
+  align-items:center;
+}
+.eyebrow {
   text-transform:uppercase;
-  letter-spacing:2px;
+  letter-spacing:.16em;
+  font-size:11px;
+  font-weight:700;
+  color:var(--blue);
+}
+h1,h2,h3 {
+  font-family:"Playfair Display",Georgia,serif;
+  font-weight:500;
+  letter-spacing:-.035em;
+}
+h1 {
+  font-size:clamp(42px,5.6vw,72px);
+  line-height:1.07;
+  margin:16px 0 20px;
+}
+h1 em {
+  color:var(--blue);
+  font-style:normal;
+}
+.hero p {
+  font-size:17px;
+  color:#53636a;
+  max-width:680px;
+}
+.hero-photo {
+  width:100%;
+  height:390px;
+  object-fit:cover;
+  object-position:center 35%;
+  border-radius:2px;
+  display:block;
+}
+.hero-actions {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:26px;
+}
+.btn {
+  display:inline-block;
+  text-decoration:none;
+  padding:12px 19px;
+  border:1px solid var(--blue);
   font-size:12px;
   font-weight:700;
-  color:var(--accent)
+  letter-spacing:.03em;
+}
+.btn.primary {
+  background:var(--blue);
+  color:#fff;
+}
+.btn.light {
+  background:transparent;
+  color:var(--blue);
 }
 
-h1{
-  font-size:clamp(42px,7vw,76px);
-  line-height:1.02;
-  margin:14px 0 22px;
-  max-width:850px
-}
-
-h2{
-  font-size:36px;
+section { padding:78px 0; }
+.section-title {
+  font-size:clamp(34px,4vw,48px);
   line-height:1.15;
-  margin:0 0 18px
+  margin:9px 0 16px;
+}
+.intro {
+  max-width:780px;
+  color:var(--muted);
 }
 
-h3{
-  margin:0 0 8px
+.about-grid {
+  display:grid;
+  grid-template-columns:.7fr 1.3fr;
+  gap:65px;
+  align-items:center;
+}
+.about-photo {
+  width:100%;
+  height:390px;
+  object-fit:cover;
+}
+.about-copy p { color:var(--muted); }
+.about-copy .statement {
+  font:500 23px/1.4 "Playfair Display",Georgia,serif;
+  color:var(--blue);
+  margin-top:24px;
 }
 
-.lead{
-  font-size:21px;
-  max-width:760px;
-  color:var(--muted)
+.work { background:#fff; }
+.work-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
 }
+.work-head .intro { max-width:420px; }
 
-.buttons{
-  margin-top:30px
-}
-
-.btn{
-  display:inline-block;
-  padding:13px 20px;
-  border-radius:7px;
-  text-decoration:none;
-  font-weight:700;
-  margin:0 10px 10px 0
-}
-
-.primary{
-  background:var(--ink);
-  color:#fff
-}
-
-.secondary{
-  border:1px solid #b9c8d6;
-  color:var(--ink)
-}
-
-.primary:hover{
-  opacity:.9
-}
-
-.secondary:hover{
-  background:#edf4f7
-}
-
-section{
-  padding:80px 24px
-}
-
-.soft{
-  background:var(--bg)
-}
-
-.grid{
+.project-grid {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:22px;
-  margin-top:35px
+  margin-top:34px;
 }
-
-.card{
+.project {
+  background:#f6f7f4;
   border:1px solid var(--line);
-  border-radius:12px;
-  padding:26px;
-  background:#fff
+  text-decoration:none;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  transition:.2s;
+}
+.project:hover {
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px #1d344012;
+}
+.project img {
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+}
+.project-body { padding:20px; }
+.tag {
+  font-size:10px;
+  color:var(--blue);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:700;
+}
+.project h3 {
+  font-size:23px;
+  line-height:1.2;
+  margin:9px 0;
+}
+.project p {
+  font-size:13px;
+  color:var(--muted);
+  margin:0 0 14px;
+}
+.project .more {
+  font-size:11px;
+  color:var(--blue);
+  font-weight:700;
+}
+.note {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:20px;
 }
 
-.card p{
-  color:var(--muted)
+.banner {
+  background:var(--blue);
+  color:white;
+  padding:55px 0;
+}
+.banner-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+}
+.banner h2 {
+  font-size:clamp(28px,3.5vw,42px);
+  margin:0;
+  max-width:700px;
+}
+.banner p {
+  color:#d9e5e7;
+  margin:8px 0 0;
+}
+.banner .btn {
+  border-color:white;
+  color:white;
+  white-space:nowrap;
 }
 
-.two{
+.services { background:#edf1ed; }
+.service-grid {
   display:grid;
-  grid-template-columns:1.1fr .9fr;
-  gap:55px;
-  align-items:start
+  grid-template-columns:repeat(3,1fr);
+  gap:1px;
+  background:#cfd9d4;
+  border:1px solid #cfd9d4;
+  margin-top:32px;
+}
+.service {
+  background:#edf1ed;
+  padding:25px;
+  min-height:180px;
+}
+.service h3 {
+  font-size:22px;
+  margin:0 0 9px;
+}
+.service p {
+  font-size:13px;
+  color:var(--muted);
+  margin:0;
+}
+.pricing-note {
+  margin-top:22px;
+  color:var(--muted);
+  font-size:13px;
 }
 
-.portfolio{
+.testimonials { background:#fff; }
+.testimonial-grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
-  gap:22px;
-  margin-top:35px
+  gap:18px;
+  margin-top:30px;
 }
-
-.tag{
-  display:inline-block;
-  background:#eaf4f7;
-  color:var(--accent);
-  padding:5px 9px;
-  border-radius:20px;
+.testimonial {
+  padding:25px;
+  border:1px solid var(--line);
+  background:#fcfcfa;
+}
+.quote-mark {
+  font:48px/1 "Playfair Display",serif;
+  color:#8ba9ac;
+}
+.testimonial blockquote {
+  margin:4px 0 18px;
+  font:500 19px/1.45 "Playfair Display",Georgia,serif;
+}
+.testimonial cite {
+  font-style:normal;
+  color:var(--muted);
   font-size:12px;
-  font-weight:700;
-  margin-bottom:12px
+}
+.testimonial-placeholder {
+  border:1px dashed #b7c5c2;
+  padding:23px;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:18px;
 }
 
-.quote{
-  border-left:4px solid var(--accent);
-  padding:15px 20px;
-  background:#f2f8fa;
-  margin-top:28px
+.chapters { background:var(--pale); }
+.chapter-list {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  margin-top:28px;
+}
+.chapter {
+  padding:22px;
+  background:#fff;
+  border:1px solid var(--line);
+}
+.chapter h3 {
+  font-size:21px;
+  margin:0 0 8px;
+}
+.chapter p {
+  color:var(--muted);
+  font-size:13px;
+  margin:0;
 }
 
-/* CONTACT SECTION */
-
-.contact{
-  background:var(--ink);
-  color:#fff
+.contact {
+  background:#202a32;
+  color:white;
 }
-
-.contact .eyebrow{
-  color:#2c9abd
+.contact-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:start;
 }
-
-.contact .lead{
-  color:#c9d4df
+.contact .eyebrow { color:#a9cbd1; }
+.contact h2 {
+  font-size:clamp(36px,4vw,52px);
+  margin:12px 0;
 }
-
-.social-intro{
-  color:#c9d4df;
-  margin:0 0 20px
-}
-
-.social-links{
+.contact p { color:#c4d0d3; }
+.contact-links {
   display:flex;
-  gap:20px;
-  align-items:center;
-  margin-top:20px
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:22px;
 }
-
-.social-links a{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:50px;
-  height:50px;
+.contact-links a {
+  border:1px solid #71848a;
+  padding:11px 15px;
+  text-decoration:none;
+  font-size:13px;
+}
+.contact-links a:hover { background:#34444b; }
+.email {
+  font-size:18px;
   color:#fff;
   text-decoration:none;
-  border:1px solid rgba(255,255,255,.25);
-  border-radius:10px;
-  transition:all .2s ease
+  border-bottom:1px solid #8ba9ac;
+  padding-bottom:4px;
+}
+.contact-small {
+  font-size:12px;
+  color:#aebdc0!important;
+  margin-top:28px;
 }
 
-.social-links a:hover{
-  transform:translateY(-3px);
-  background:rgba(255,255,255,.1);
-  border-color:rgba(255,255,255,.55)
+footer {
+  padding:22px 0;
+  background:#182128;
+  color:#b8c3c6;
+  font-size:11px;
+}
+footer .container {
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
 }
 
-.social-links svg{
-  width:25px;
-  height:25px;
-  fill:currentColor
+@media(max-width:850px) {
+  .hero-grid {
+    grid-template-columns:1fr .7fr;
+    gap:28px;
+  }
+  .project-grid { grid-template-columns:repeat(2,1fr); }
+  .about-grid { gap:35px; }
+  .navlinks { gap:13px; }
+  .navlinks a { font-size:11px; }
 }
 
-footer{
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:13px
-}
+@media(max-width:620px) {
+  .container { width:calc(100% - 36px); }
 
-@media(max-width:750px){
+  header {
+    background:var(--menu-bg);
+    border:0;
+  }
+  .nav {
+    height:82px;
+    min-height:82px;
+  }
+  .brand {
+    max-width:78%;
+    line-height:1.2;
+    font:700 26px/1.15 "Playfair Display",Georgia,serif;
+    color:var(--green);
+  }
+  .brand span { color:var(--green); }
 
-  .grid,
-  .portfolio,
-  .two{
-    grid-template-columns:1fr
+  .menu-toggle {
+    display:block;
+    z-index:22;
   }
 
-  .navlinks{
-    display:none
+  .navlinks {
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:21;
+    background:var(--menu-bg);
+    height:100dvh;
+    width:100%;
+    padding:115px 24px 70px;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:clamp(28px,6vh,58px);
   }
 
-  section{
-    padding:60px 20px
+  .navlinks a {
+    display:block!important;
+    font-size:clamp(23px,5vw,34px);
+    line-height:1.25;
+    color:#172d25;
+    text-align:center;
   }
 
-  .hero{
-    padding:70px 20px
+  .navlinks a.active {
+    color:var(--green);
+    text-decoration:underline;
+    text-underline-offset:12px;
   }
 
+  .nav-open .navlinks { display:flex; }
+  .nav-open .menu-toggle .menu-mark { display:none; }
+  .nav-open .menu-toggle .close-mark { display:inline; }
+  .nav-open { overflow:hidden; }
+
+  .hero { padding:48px 0 55px; }
+  .hero-grid,.about-grid,.contact-grid { grid-template-columns:1fr; }
+  .hero-photo {
+    height:270px;
+    order:-1;
+  }
+  .hero p { font-size:15px; }
+  .about-photo { height:280px; }
+  .work-head,.banner-inner { display:block; }
+  .work-head .intro { margin-top:15px; }
+  .project-grid,.service-grid,.testimonial-grid,.chapter-list {
+    grid-template-columns:1fr;
+  }
+  .project img { height:205px; }
+  .banner .btn { margin-top:20px; }
+  .service { min-height:0; }
+  section { padding:58px 0; }
+  footer .container { display:block; }
+  footer span {
+    display:block;
+    margin:4px 0;
+  }
 }
-
 </style>
 </head>
 
-
 <body>
 
+<header>
+  <nav class="nav container">
+    <a class="brand" href="#home">EWOMAZINO AFOR-JOHNNY<span>, OD</span></a>
 
-<!-- NAVIGATION -->
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span class="menu-mark">☰</span>
+      <span class="close-mark">×</span>
+    </button>
 
-<nav>
-
-  <div class="nav">
-
-    <div class="logo">
-      Ewomazino Afor-Johnny, OD
-    </div>
-
-    <div class="navlinks">
-
-      <a href="#about">About</a>
-
-      <a href="#services">Services</a>
-
+    <div class="navlinks" id="site-menu">
       <a href="#portfolio">Portfolio</a>
-
+      <a href="#about">About</a>
+      <a href="#services">Services + Pricing</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#chapters">Book Chapters: Excerpts</a>
       <a href="#contact">Contact</a>
-
     </div>
-
-  </div>
-
-</nav>
-
-
-
-<!-- HERO -->
-
-<header class="hero">
-
-  <div class="wrap">
-
-    <div class="eyebrow">
-      Medical Writing • Healthcare Content • Optometry
-    </div>
-
-    <h1>
-      Clear healthcare writing backed by clinical knowledge.
-    </h1>
-
-    <p class="lead">
-      I help healthcare brands turn complex medical information into clear,
-      credible and patient-friendly content that people can understand and trust.
-    </p>
-
-    <div class="buttons">
-
-      <a class="btn primary" href="#portfolio">
-        View my work
-      </a>
-
-      <a class="btn secondary" href="#contact">
-        Work with me
-      </a>
-
-    </div>
-
-  </div>
-
+  </nav>
 </header>
 
+<main id="home">
 
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Medical writer · Optometrist · Healthcare content</div>
+      <h1>I turn complex healthcare information into <em>clear, human stories.</em></h1>
+      <p>I help healthcare brands, clinics and health-focused businesses connect with their audiences through accurate medical writing, thoughtful storytelling and patient-friendly content.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#portfolio">Explore my portfolio</a>
+        <a class="btn light" href="#contact">Work with me</a>
+      </div>
+    </div>
 
-<!-- ABOUT -->
+    <img class="hero-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=85" alt="Professional portrait">
+  </div>
+</section>
 
 <section id="about">
+  <div class="container about-grid">
+    <img class="about-photo" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="Healthcare professional">
 
-  <div class="wrap two">
-
-    <div>
-
-      <div class="eyebrow">
-        About
-      </div>
-
-      <h2>
-        A clinician who writes for real people.
-      </h2>
-
-      <p>
-        I am an optometrist and medical writer with hands-on experience
-        communicating eye and healthcare information to patients and
-        healthcare audiences.
-      </p>
-
-      <p>
-        My clinical background helps me understand medical terminology,
-        research findings and patient concerns. I turn that knowledge
-        into useful content without unnecessary jargon.
-      </p>
-
-      <div class="quote">
-
-        <strong>My approach:</strong>
-        accurate enough for healthcare professionals,
-        clear enough for patients.
-
-      </div>
-
+    <div class="about-copy">
+      <div class="eyebrow">About me</div>
+      <h2 class="section-title">Bridging the gap between clinical knowledge and everyday understanding.</h2>
+      <p>I am Ewomazino Afor-Johnny, an optometrist and medical writer. My clinical experience has given me a practical understanding of healthcare, patient concerns and the importance of communicating medical information responsibly.</p>
+      <p>I bring that perspective to health articles, patient education materials, website copy and other content that needs to be both credible and accessible.</p>
+      <p class="statement">“I believe good healthcare writing should inform, reassure and empower the reader.”</p>
     </div>
-
-
-    <div class="card">
-
-      <h3>
-        What I bring
-      </h3>
-
-      <ul>
-
-        <li>Clinical healthcare knowledge</li>
-
-        <li>Patient-focused communication</li>
-
-        <li>Medical and health article writing</li>
-
-        <li>SEO-friendly content structure</li>
-
-        <li>Clear, evidence-conscious writing</li>
-
-        <li>Professional editing and proofreading</li>
-
-      </ul>
-
-    </div>
-
   </div>
-
 </section>
 
-
-
-<!-- SERVICES -->
-
-<section id="services" class="soft">
-
-  <div class="wrap">
-
-    <div class="eyebrow">
-      Services
+<section class="work" id="portfolio">
+  <div class="container">
+    <div class="work-head">
+      <div>
+        <div class="eyebrow">Selected work</div>
+        <h2 class="section-title">Portfolio</h2>
+      </div>
+      <p class="intro">A selection of medical and healthcare writing samples. Each project can link to a full article, PDF, published page or case study.</p>
     </div>
 
-    <h2>
-      Healthcare content that has a purpose.
-    </h2>
+    <div class="project-grid">
 
+      <a class="project" href="#contact">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80" alt="Eye examination">
+        <div class="project-body">
+          <span class="tag">Patient education</span>
+          <h3>Early Detection Saves Sight</h3>
+          <p>Why routine eye examinations matter, what an eye exam can detect and why early assessment protects vision.</p>
+          <span class="more">VIEW SAMPLE ↗</span>
+        </div>
+      </a>
 
-    <div class="grid">
+      <a class="project" href="#contact">
+        <img src="https://images.unsplash.com/photo-1504813184591-01572f98c85f?auto=format&fit=crop&w=800&q=80" alt="Doctor consulting patient">
+        <div class="project-body">
+          <span class="tag">Health article</span>
+          <h3>7 Warning Signs You Should See an Eye Doctor</h3>
+          <p>A patient-friendly guide to symptoms that deserve timely professional eye assessment.</p>
+          <span class="more">VIEW SAMPLE ↗</span>
+        </div>
+      </a>
 
+      <a class="project" href="#contact">
+        <img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=800&q=80" alt="Medical research">
+        <div class="project-body">
+          <span class="tag">Medical explainer</span>
+          <h3>Understanding Glaucoma</h3>
+          <p>A plain-language overview of glaucoma, risk factors, diagnosis and ongoing monitoring.</p>
+          <span class="more">VIEW SAMPLE ↗</span>
+        </div>
+      </a>
 
-      <div class="card">
+      <a class="project" href="#contact">
+        <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=800&q=80" alt="Healthcare consultation">
+        <div class="project-body">
+          <span class="tag">SEO health article</span>
+          <h3>Dry Eye: Causes, Symptoms and Treatment</h3>
+          <p>A structured article answering common patient questions while maintaining clinical responsibility.</p>
+          <span class="more">VIEW SAMPLE ↗</span>
+        </div>
+      </a>
 
-        <h3>
-          Medical Writing
-        </h3>
+      <a class="project" href="#contact">
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="Medical professional writing">
+        <div class="project-body">
+          <span class="tag">Public health content</span>
+          <h3>Food for the Eyes</h3>
+          <p>Explaining the role of nutrition in eye health using practical, accessible language.</p>
+          <span class="more">VIEW SAMPLE ↗</span>
+        </div>
+      </a>
 
-        <p>
-          Accurate, readable articles and educational content covering
-          medical and healthcare topics.
-        </p>
-
-      </div>
-
-
-      <div class="card">
-
-        <h3>
-          SEO Health Content
-        </h3>
-
-        <p>
-          Search-focused healthcare articles structured around reader intent,
-          useful headings and natural keyword use.
-        </p>
-
-      </div>
-
-
-      <div class="card">
-
-        <h3>
-          Patient Education
-        </h3>
-
-        <p>
-          Easy-to-understand guides, flyers and educational materials that
-          help patients make sense of health information.
-        </p>
-
-      </div>
-
-
-      <div class="card">
-
-        <h3>
-          Healthcare Website Copy
-        </h3>
-
-        <p>
-          Clear service pages, about pages and website content designed
-          to communicate credibility and build trust.
-        </p>
-
-      </div>
-
-
-      <div class="card">
-
-        <h3>
-          Health &amp; Wellness Content
-        </h3>
-
-        <p>
-          Accessible content for brands, clinics and platforms communicating
-          health and wellness topics.
-        </p>
-
-      </div>
-
-
-      <div class="card">
-
-        <h3>
-          Editing &amp; Proofreading
-        </h3>
-
-        <p>
-          Improve clarity, structure, grammar and readability while preserving
-          the intended message.
-        </p>
-
-      </div>
-
+      <a class="project" href="#contact">
+        <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80" alt="Medical notes">
+        <div class="project-body">
+          <span class="tag">Healthcare copy</span>
+          <h3>Patient Guide to Eye Examinations</h3>
+          <p>A simple guide to what patients can expect before, during and after an eye examination.</p>
+          <span class="more">VIEW SAMPLE ↗</span>
+        </div>
+      </a>
 
     </div>
 
+    <p class="note">These are sample topics and demonstration projects. Replace each card link with the corresponding finished article or document. Do not present them as commissioned client work unless they are.</p>
   </div>
-
 </section>
 
-
-
-<!-- PORTFOLIO -->
-
-<section id="portfolio">
-
-  <div class="wrap">
-
-    <div class="eyebrow">
-      Selected Work
+<section class="banner">
+  <div class="container banner-inner">
+    <div>
+      <h2>Need clear, credible content for your healthcare brand?</h2>
+      <p>Let's discuss your next article, patient resource or website project.</p>
     </div>
-
-    <h2>
-      Writing samples.
-    </h2>
-
-
-    <div class="portfolio">
-
-
-      <div class="card">
-
-        <span class="tag">
-          PATIENT EDUCATION
-        </span>
-
-        <h3>
-          Early Detection Saves Sight
-        </h3>
-
-        <p>
-          Why routine eye examinations matter, what an eye exam can detect,
-          and why waiting for symptoms can be risky.
-        </p>
-
-      </div>
-
-
-      <div class="card">
-
-        <span class="tag">
-          HEALTH ARTICLE
-        </span>
-
-        <h3>
-          7 Warning Signs You Should See an Eye Doctor
-        </h3>
-
-        <p>
-          A patient-friendly guide explaining symptoms that deserve
-          professional eye assessment.
-        </p>
-
-      </div>
-
-
-      <div class="card">
-
-        <span class="tag">
-          MEDICAL EXPLAINER
-        </span>
-
-        <h3>
-          What Is Glaucoma?
-        </h3>
-
-        <p>
-          A plain-language explanation of glaucoma, risk factors,
-          symptoms, diagnosis and monitoring.
-        </p>
-
-      </div>
-
-
-      <div class="card">
-
-        <span class="tag">
-          SEO ARTICLE
-        </span>
-
-        <h3>
-          Dry Eye: Causes, Symptoms and Treatment
-        </h3>
-
-        <p>
-          A structured health article designed to answer common patient
-          questions while remaining clinically responsible.
-        </p>
-
-      </div>
-
-
-    </div>
-
-
-    <p style="color:var(--muted);margin-top:25px">
-
-      Portfolio samples created to demonstrate writing ability.
-      Client work can be added as it becomes available.
-
-    </p>
-
+    <a class="btn" href="#contact">CONTACT ME</a>
   </div>
-
 </section>
 
+<section class="services" id="services">
+  <div class="container">
+    <div class="eyebrow">What I do</div>
+    <h2 class="section-title">Services + Pricing</h2>
+    <p class="intro">Flexible writing and editing support for healthcare organisations, professionals and health-focused businesses. Pricing is available on request based on scope, research requirements and turnaround.</p>
 
+    <div class="service-grid">
+      <article class="service">
+        <h3>Medical & health articles</h3>
+        <p>Evidence-conscious articles, explainers and long-form content written for professional or public audiences.</p>
+      </article>
 
-<!-- WHY WORK WITH ME -->
+      <article class="service">
+        <h3>SEO healthcare content</h3>
+        <p>Search-focused health articles built around audience questions, clear structure and natural keyword use.</p>
+      </article>
 
-<section class="soft">
+      <article class="service">
+        <h3>Patient education</h3>
+        <p>Patient guides, health leaflets, FAQs and educational materials that make medical information easier to use.</p>
+      </article>
 
-  <div class="wrap two">
+      <article class="service">
+        <h3>Website & landing page copy</h3>
+        <p>About pages, service descriptions and website copy for clinics, health-tech and healthcare brands.</p>
+      </article>
 
+      <article class="service">
+        <h3>Healthcare marketing copy</h3>
+        <p>Campaign content, email copy, product information and health-focused brand messaging.</p>
+      </article>
 
-    <div>
-
-      <div class="eyebrow">
-        Why Work With Me
-      </div>
-
-      <h2>
-        Medical knowledge + communication.
-      </h2>
-
+      <article class="service">
+        <h3>Editing & proofreading</h3>
+        <p>Improving clarity, flow, grammar and consistency while preserving clinical meaning.</p>
+      </article>
     </div>
 
-
-    <div>
-
-      <p>
-        Healthcare content has to do more than sound professional.
-        It needs to be understandable, responsible and useful.
-      </p>
-
-      <p>
-        My advantage is the combination of clinical training and
-        reader-friendly communication.
-      </p>
-
-      <p>
-
-        <strong>Ideal clients:</strong>
-        healthcare brands, clinics, health-tech companies,
-        medical websites, wellness companies and agencies
-        looking for a writer who understands healthcare.
-
-      </p>
-
-    </div>
-
-
+    <p class="pricing-note"><strong>Rates:</strong> Request a tailored quote. Project fees can be agreed before work begins.</p>
   </div>
-
 </section>
 
+<section id="testimonials" class="testimonials">
+  <div class="container">
+    <div class="eyebrow">Client feedback</div>
+    <h2 class="section-title">Testimonials</h2>
+    <p class="intro">As client projects are completed, this section can feature genuine feedback from clients, editors and collaborators.</p>
 
-
-<!-- CONTACT -->
-
-<section id="contact" class="contact">
-
-  <div class="wrap two">
-
-
-    <div>
-
-      <div class="eyebrow">
-        Contact
+    <div class="testimonial-grid">
+      <div class="testimonial">
+        <div class="quote-mark">“</div>
+        <blockquote>Working with Zino was a clear and professional experience. He understood the brief and communicated the information in a way our audience could follow.</blockquote>
+        <cite>— Add client name and role after receiving permission</cite>
       </div>
 
-      <h2>
-        Have a healthcare writing project?
-      </h2>
-
-      <p class="lead">
-        Tell me what you're building and what you need written.
-      </p>
-
-    </div>
-
-
-    <div>
-
-      <h3>
-        Let's connect
-      </h3>
-
-      <p class="social-intro">
-        Find me online or send me an email.
-      </p>
-
-
-      <div class="social-links">
-
-
-        <!-- LINKEDIN -->
-
-        <a
-          href="https://www.linkedin.com/in/ewomazino-afor-johnny-od-75159116b/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          title="LinkedIn"
-        >
-
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-
-            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V8.99h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM3.56 20.45h3.56V8.99H3.56v11.46z"/>
-
-          </svg>
-
-        </a>
-
-
-
-        <!-- UPWORK -->
-
-        <a
-          href="https://www.upwork.com/freelancers/~010d53eaaa2afd3e7a"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Upwork"
-          title="Upwork"
-        >
-
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-
-            <path d="M17.1 7.2c-1.8 0-3.3 1-4.2 2.6-.6-1.2-1.1-2.6-1.4-4H8.7v5.7c0 1.2-.6 2-1.6 2-1 0-1.6-.8-1.6-2V5.8H3v3.7c0 3 1.6 5 4.1 5 1.4 0 2.5-.6 3.1-1.6.3.7.7 1.3 1.1 1.8v4.1h2.8v-5.8c.7-1.1 1.7-2.2 3-2.2 1.1 0 1.9.7 1.9 1.8 0 1.2-.9 1.9-2.2 1.9-.5 0-1-.1-1.4-.3v2.5c.5.2 1.1.3 1.7.3 2.8 0 4.8-1.7 4.8-4.4 0-2.4-1.9-4.1-4.8-4.1z"/>
-
-          </svg>
-
-        </a>
-
-
-
-        <!-- EMAIL - GMAIL -->
-
-        <a
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=ewomazinoaforjohnny@gmail.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Email"
-          title="Email"
-        >
-
-          <svg
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-
-            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-
-          </svg>
-
-        </a>
-
-
+      <div class="testimonial">
+        <div class="quote-mark">“</div>
+        <blockquote>The content was well organised, easy to understand and delivered with attention to detail.</blockquote>
+        <cite>— Add client name and role after receiving permission</cite>
       </div>
-
     </div>
 
-
+    <div class="testimonial-placeholder">These are layout placeholders, not real client testimonials. Replace them with authentic feedback before publishing.</div>
   </div>
-
 </section>
 
+<section class="chapters" id="chapters">
+  <div class="container">
+    <div class="eyebrow">Writing excerpts</div>
+    <h2 class="section-title">Articles & Writing Samples</h2>
+    <p class="intro">A closer look at my writing approach, research and ability to explain health topics clearly.</p>
 
+    <div class="chapter-list">
+      <article class="chapter">
+        <h3>01. The importance of regular eye examinations</h3>
+        <p>A patient education article on prevention, early detection and routine eye care. <strong>Full sample coming soon.</strong></p>
+      </article>
 
-<!-- FOOTER -->
+      <article class="chapter">
+        <h3>02. Understanding glaucoma beyond the symptoms</h3>
+        <p>A medical explainer covering the silent progression of glaucoma and the value of monitoring. <strong>Full sample coming soon.</strong></p>
+      </article>
+
+      <article class="chapter">
+        <h3>03. Nutrition and eye health</h3>
+        <p>A practical overview of nutrients associated with healthy visual function. <strong>Full sample coming soon.</strong></p>
+      </article>
+
+      <article class="chapter">
+        <h3>04. Digital eye strain: what patients should know</h3>
+        <p>A reader-friendly guide to symptoms, contributing factors and practical eye-care habits. <strong>Full sample coming soon.</strong></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <div class="eyebrow">Let's work together</div>
+      <h2>Have a healthcare project in mind?</h2>
+      <p>Tell me about your audience, your goals and the content you need. I would be glad to discuss how I can help.</p>
+
+      <div class="contact-links">
+        <a href="https://www.linkedin.com/in/ewomazino-afor-johnny-od-75159116b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.upwork.com/freelancers/~010d53eaaa2afd3e7a" target="_blank" rel="noopener">Upwork</a>
+      </div>
+    </div>
+
+    <div>
+      <div class="eyebrow">Contact details</div>
+      <h3 style="font-size:27px;margin:12px 0 20px">Start a conversation</h3>
+      <a class="email" href="mailto:ewomazinoaforjohnny@gmail.com">ewomazinoaforjohnny@gmail.com</a>
+      <p class="contact-small">Available for medical writing, healthcare copywriting, patient education and editing projects.</p>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
-
-  © 2026 Ewomazino Afor-Johnny, OD.
-  Medical Writer &amp; Healthcare Content Specialist.
-
+  <div class="container">
+    <span>© 2026 Ewomazino Afor-Johnny, OD</span>
+    <span>Medical Writer · Optometrist · Healthcare Content</span>
+  </div>
 </footer>
 
+<script>
+(function() {
+  const header = document.querySelector('header');
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.querySelectorAll('.navlinks a');
+
+  function closeMenu() {
+    header.classList.remove('nav-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+  }
+
+  toggle.addEventListener('click', function() {
+    const open = header.classList.toggle('nav-open');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+
+  links.forEach(function(link) {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') closeMenu();
+  });
+})();
+</script>
 
 </body>
-
 </html>
